@@ -106,7 +106,7 @@ export default function CaseStudy() {
     return (
       <div className="case">
         <p className="meta">404</p>
-        <h1>Project not found</h1>
+        <h1>project not found</h1>
         <Link className="back-link" to="/work">
           ← back to work
         </Link>
@@ -132,7 +132,7 @@ export default function CaseStudy() {
       {cs ? (
         <>
           <div className="section" style={{ ['--c' as string]: '#4aa5ff' }}>
-            <h2>Why</h2>
+            <h2>why</h2>
             <div className="prose">
               {cs.why.map((p, i) => (
                 <p key={i}>{p}</p>
@@ -141,7 +141,7 @@ export default function CaseStudy() {
           </div>
 
           <div className="section" style={{ ['--c' as string]: '#3ddc84' }}>
-            <h2>How</h2>
+            <h2>how</h2>
             <div className="prose">
               {cs.how.map((p, i) => (
                 <p key={i}>{p}</p>
@@ -151,7 +151,7 @@ export default function CaseStudy() {
 
           {/* required section — the debugging/failure story */}
           <div className="section broke" style={{ ['--c' as string]: '#ff2d95' }}>
-            <h2>What broke</h2>
+            <h2>what broke</h2>
             <div className="prose">
               {cs.whatBroke.map((p, i) => (
                 <p key={i}>{p}</p>
@@ -161,7 +161,7 @@ export default function CaseStudy() {
         </>
       ) : (
         <div className="section">
-          <h2>Write-up</h2>
+          <h2>write-up</h2>
           <div className="prose">
             <p style={{ color: 'var(--dim)' }}>
               The case study for this project isn’t written yet.

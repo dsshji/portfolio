@@ -11,12 +11,12 @@ export default function CV() {
     <div className="page" style={{ ['--page' as string]: '#b06bff' }}>
       <header className="cv-head">
         <div>
-          <h1>CV</h1>
+          <h1>cv</h1>
           <p className="role">{ROLE}</p>
         </div>
         {/* `download` prompts a save rather than navigating in-tab */}
         <a className="pdf-btn" href={asset(CV_PDF_PATH)} download>
-          Download PDF ↓
+          download pdf ↓
         </a>
       </header>
 

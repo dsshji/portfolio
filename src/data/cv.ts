@@ -19,7 +19,7 @@ export const CV_PDF_PATH = '/dasha-cv.pdf';
 
 export const CV_SECTIONS: CVSection[] = [
   {
-    heading: 'Education',
+    heading: 'education',
     entries: [
       {
         when: 'Aug 2025 — May 2029',
@@ -34,7 +34,7 @@ export const CV_SECTIONS: CVSection[] = [
     ],
   },
   {
-    heading: 'Projects',
+    heading: 'projects',
     entries: [
       {
         when: '2026',
@@ -71,7 +71,7 @@ export const CV_SECTIONS: CVSection[] = [
     ],
   },
   {
-    heading: 'Experience',
+    heading: 'experience',
     entries: [
       {
         when: 'Sep 2026 — present',
@@ -96,7 +96,7 @@ export const CV_SECTIONS: CVSection[] = [
     ],
   },
   {
-    heading: 'Leadership & Community',
+    heading: 'leadership & community',
     entries: [
       {
         when: 'Aug 2026 — present',
@@ -115,7 +115,7 @@ export const CV_SECTIONS: CVSection[] = [
     ],
   },
   {
-    heading: 'Skills',
+    heading: 'skills',
     entries: [
       { when: 'languages', what: 'JavaScript · Python · C++ · HTML · CSS · SQL', where: '' },
       { when: 'frameworks', what: 'React · React Three Fiber · Three.js · Node.js · Express.js · p5.js · ml5.js · D3.js', where: '' },
@@ -133,7 +133,7 @@ export const CV_SECTIONS: CVSection[] = [
     ],
   },
   {
-    heading: 'Honors',
+    heading: 'honors',
     entries: [
       {
         when: '2024',

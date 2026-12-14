@@ -13,6 +13,39 @@ import type { Project } from './types';
 
 export const PROJECTS: Project[] = [
   {
+    slug: 'both-sides',
+    title: 'Both Sides',
+    year: '2026',
+    role: 'concept · hardware · code',
+    tech: ['python', 'raspberry pi', 'rs485 serial', 'midi', 'fluidsynth', 'p5.js'],
+    blurb:
+      'A flip-dot display that plays music with its mechanical clicks: Persona OSTs drawn and played from MIDI on train-station hardware',
+    selected: true,
+    thumb: '/work/dotflip.gif', // hover preview rectangle (27 MB — consider compressing)
+    previewSwatch: 'sw-2',
+    links: { live: 'https://editor.p5js.org/dsshji/full/OJB_bCk_a', code: 'https://github.com/dsshji/dot-flip' }, // live = the p5 preview of the piece
+    caseStudy: {
+      summary:
+        'A flip-dot display that plays music with its mechanical clicks: Persona OSTs drawn and played from MIDI on train-station hardware',
+      // for now the YouTube cut; swap for { type: 'video', src: '/work/bothsides.mp4', alt: …, w: …, h: … } once the mp4 is in public/work
+      heroMedia: { type: 'embed', src: 'https://www.youtube.com/embed/jxHpeLITDCo', alt: 'Both Sides — the flip-dot board playing', w: 1280, h: 720 },
+      why: [
+        'Being a huge music lover, I always try to play with music and visualize it in my work. I’m also a big Persona fan, and I really wanted to make something that captures the diversity and range of the games’ unique OSTs.',
+        'So I made “Both Sides” as my final project for the Arts Proxy Program, NYUAD’s arts program where we spent the semester in workshops and finished by making and exhibiting our own piece, at The Arts Center at NYUAD. Thanks to Bao Li and Sara AlSuwaidi for making the program happen, and to Aya Riad for letting me work with this board!',
+      ],
+      how: [
+        'Two Alfa-Zeta XY5 flip-dot panels stacked into a 28 × 28 board, driven over RS485 serial from a Raspberry Pi, with a speaker on the Pi’s AUX out. Python reads MIDI files of 12 Persona tracks, and a “pen” sweeps the board column by column, one lap every 4 bars: pitch sets the row, lower notes draw thicker strokes, louder notes flip more discs, long notes keep flipping, and jumps between notes are drawn as Bresenham lines. The accompaniment plays but isn’t drawn, so it doesn’t flood the board.',
+        'I was really happy to work with actual music files (MIDI), look at real notes, and then synthesize them! On JavaScript and Python synths it didn’t sound the best, but FluidSynth on Linux made it sound amazing. That’s the music the final piece plays, all literally produced by code. It started as a p5.js sketch, then Python, then serial frames for the real board, then the Pi, where it starts on boot and picks up from the last song.',
+      ],
+      whatBroke: [
+        'This piece turned out to be much harder than I expected. Just getting the test mode running took twice as long as the code: so much physical debugging, wiring and head-scratching. But it taught me so much about physical computing, reading switches, and knowing what to tug to check if something is actually on or off.',
+        'The coding was a bit challenging too: commands in a format I wasn’t used to, with values I (again!) tested for days just to make something move. But when it all compiled and played on the board, I was enormously happy and proud! I also got to try a Raspberry Pi, and its setup and physical mounting are things I wouldn’t have learned in any of my classes this year.',
+        'There’s still a lot of room for improvement (at least fixing some lost or immovable dots xD), but I made a visual, animated, musical piece with just train-station hardware and some files of code. Mind-blowing!',
+      ],
+    },
+  },
+
+  {
     slug: 'the-party',
     title: 'The Party',
     year: '2026',
@@ -194,36 +227,6 @@ export const PROJECTS: Project[] = [
       ],
       whatBroke: [
         'The trickiest part was Three.js. I relied mostly on the official manual to learn how to set it up, how to add a canvas and a scene, and then how to do a simple animation of floating and rotating. Since I haven’t done any advanced functions, the setup code in my project is mostly taken from the manual (and it is the same for ALL the JavaScript files for 3D models in my project). The canvas, basically the scene where the model renders, is got in JS using getElementById from a designated container in HTML, so the model can only use the space inside that container.',
-      ],
-    },
-  },
-
-  {
-    slug: 'subway-chaser',
-    title: 'Subway Chaser',
-    year: '2025',
-    role: 'team of 2 · my part: coins, obstacles, collision, score, double-jump',
-    tech: ['processing', 'python'],
-    blurb:
-      'A 2D endless runner inspired by Subway Surfers, developed as a final project for Intro to Computer Science',
-    selected: false,
-    thumb: null,
-    previewSwatch: 'sw-3',
-    links: { live: null, code: 'https://github.com/asemaikauas/subway' },
-    caseStudy: {
-      summary:
-        'A 2D endless runner inspired by Subway Surfers, developed as a final project for Intro to Computer Science',
-      heroMedia: null, // TODO: push the demo video + add it here
-      why: [
-        'A 2D endless runner inspired by Subway Surfers I grew up on playing. Developed in a team as a final project for Intro to Computer Science on Processing (Python). We decided to rebuild the famous game in another plane while keeping most of the mechanics.',
-      ],
-      how: [
-        'The player runs forward on three lanes, switching lanes, jumping, and sliding to avoid oncoming trains and barricades, while speeding up as the game progresses. The goal is to survive for as long as possible while collecting coins and using temporary superpowers that enhance movement. The game ends when the player hits an obstacle.',
-        'My part was the coin system, obstacles, collision detection, score tracking, and the double-jump power-up; my teammate Assemay handled background scrolling, player physics, lane-switching, sound, and the flying power-up.',
-      ],
-      whatBroke: [
-        'One of the main difficulties was making Jack run naturally. We had 6 sprites for the running and jumping state, but sequencing and pacing them to look natural was really difficult. I was constantly editing and adjusting sprites while my teammate was trying to sequence and pace them properly. We had more than 3 versions of Jack running before settling on the final and most successful one.',
-        'This project was my first full-made game, even if small. It taught me a lot about how to build and structure the mechanics and game processes while sharing it with another person. It was also sprites-heavy, and making them all fit the game, look even on the screen, and adjusting the code to make the whole thing look natural was something I learnt a lot from.',
       ],
     },
   },

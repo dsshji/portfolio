@@ -13,6 +13,12 @@ import { asset } from '@/lib/asset';
    Click any tile → opens it on the p5 editor.
    ═══════════════════════════════════════════════════════════════ */
 
+/* Extra height added to every live embed. The p5 "full" page puts a 42px bar
+   above the sketch, which pushed the canvas down and cut off its bottom edge.
+   Giving the iframe that much more room means the whole sketch fits.
+   ← change this one number if a sketch still looks clipped. */
+const EMBED_TOP_BUFFER = 42;
+
 interface Props {
   sketches: Sketch[];
   showCaptions?: boolean;
@@ -29,7 +35,7 @@ function TileMedia({ s }: { s: Sketch }) {
         tabIndex={-1}
         aria-hidden="true"
         data-w={s.w}
-        style={{ width: s.w, height: s.h }}
+        style={{ width: s.w, height: s.h + EMBED_TOP_BUFFER }}
         /* autoplay allowed so sound sketches play in the gallery */
         allow="autoplay; microphone 'none'; camera 'none'"
       />
@@ -77,7 +83,11 @@ export default function SketchesStrip({ sketches, showCaptions = false }: Props)
         <figure
           key={s.sketchId}
           className="sketch-item"
-          style={{ ['--w' as string]: s.w, ['--ar' as string]: `${s.w} / ${s.h}` }}
+          style={{
+            ['--w' as string]: s.w,
+            // the tile grows with the buffer too, so the embed isn't squashed
+            ['--ar' as string]: `${s.w} / ${s.embeddable && !s.thumb ? s.h + EMBED_TOP_BUFFER : s.h}`,
+          }}
         >
           {/* NOT a link — the embed itself is interactive (some sketches have
               clickable buttons / click-to-change). The small corner link opens

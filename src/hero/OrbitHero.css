@@ -16,23 +16,23 @@
   z-index: 0;
 }
 
-/* ── the placeholder head (owner drops the 3D model in here) ── */
+/* ── the ASCII tiger head (AsciiTiger.tsx) ── */
 .orbit-core {
   position: relative;
-  width: clamp(200px, 42vmin, 380px);
+  width: clamp(260px, 56vmin, 560px);
   aspect-ratio: 1;
-  border-radius: 50%;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 50% 45%, rgba(255, 122, 24, 0.14), transparent 68%);
-  border: 1px dashed var(--line);
+  background: radial-gradient(circle at 50% 50%, rgba(255, 122, 24, 0.12), transparent 66%);
 }
-.orbit-core-note {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
+/* the canvas bleeds 15% past the core so shifted / pushed glyphs
+   aren't clipped at its edge */
+.ascii-tiger {
+  position: absolute;
+  inset: -15%;
+  width: 130%;
+  height: 130%;
+  pointer-events: none;
 }
 
 /* ── satellites = nav ── */
@@ -46,7 +46,11 @@
   top: 50%;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
+  /* 44×44 hit area whatever the dot size (WCAG 2.5.5 target) */
+  min-width: 44px;
+  min-height: 44px;
   color: inherit;
   will-change: transform;
 }
@@ -62,28 +66,54 @@
   transform: scale(1.35);
 }
 
-/* clean label in the bird's own color — hidden until hover/focus */
+/* label: screen-reader only while the dots orbit (the menu names the
+   pages); shown in the mobile list below */
 .sat-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--c);
-  opacity: 0;
   pointer-events: none;
-  white-space: nowrap;
-  transform: translateX(-6px);
-  transition: opacity 0.2s var(--ease), transform 0.25s var(--ease-snap);
 }
 .sat-label .sat-kind {
   font-style: normal;
   color: var(--dim);
   font-size: 10px;
 }
-.sat:hover .sat-label,
-.sat:focus-visible .sat-label {
-  opacity: 1;
-  transform: translateX(0);
+
+/* ── the rested-on dot's name, beside it on the side away from the tiger ── */
+.orbit-title {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.9);
+  animation: title-in 0.22s var(--ease-snap) both;
+}
+.orbit-title--right {
+  transform: translate(var(--x), var(--y)) translateY(-50%);
+  --from: -6px;
+}
+.orbit-title--left {
+  transform: translate(var(--x), var(--y)) translate(-100%, -50%);
+  --from: 6px;
+}
+@keyframes title-in {
+  from {
+    opacity: 0;
+    translate: var(--from) 0;
+  }
 }
 .sat:focus-visible {
   outline: 2px solid var(--crimson);
@@ -96,17 +126,20 @@
   bottom: 66px;
   left: 50%;
   transform: translateX(-50%);
-  color: var(--muted);
+  /* bone at ≥0.55 opacity keeps the pulse's dimmest point above 4.5:1 */
+  color: var(--bone);
+  opacity: 0.7;
   animation: hint-pulse 2.6s var(--ease) infinite;
   transition: opacity 0.5s var(--ease);
 }
 .orbit-hint.gone {
   opacity: 0;
+  animation: none;
 }
 @keyframes hint-pulse {
   0%,
   100% {
-    opacity: 0.35;
+    opacity: 0.55;
   }
   50% {
     opacity: 0.85;
@@ -136,7 +169,7 @@
     grid-auto-flow: row;
   }
   .orbit-core {
-    width: clamp(160px, 54vmin, 240px);
+    width: clamp(200px, 72vmin, 300px);
   }
   .orbit-nav {
     position: static;
@@ -150,9 +183,13 @@
     position: static;
     transform: none !important;
   }
+  /* the static mobile list keeps its labels visible */
   .sat-label {
-    opacity: 1;
-    transform: none;
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
   }
   .orbit-hint {
     display: none;

@@ -25,7 +25,7 @@ export default function Layout() {
        so it stays clean and scroll-free. Interior pages keep the shell. */
     <div className={`wrap${isHome ? ' wrap--home' : ''}`}>
       <a className="skip-link" href="#main">
-        Skip to content
+        skip to content
       </a>
       {/* name, top-left on every page (types out once, links home) */}
       <Wordmark />

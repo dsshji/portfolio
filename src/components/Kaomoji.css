@@ -1,0 +1,36 @@
+/* kaomoji reaction marks (Kaomoji.tsx) */
+.kao-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+.kao {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-mono), system-ui, sans-serif;
+  font-weight: 700;
+  white-space: nowrap;
+  text-shadow: 0 0 12px currentColor;
+  animation: kao-pop 1.5s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+@keyframes kao-pop {
+  0% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) translate(-50%, -50%) scale(0.3);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(calc(var(--x) + var(--dx) * 0.3), calc(var(--y) + var(--dy) * 0.3))
+      translate(-50%, -50%) scale(1.15) rotate(calc(var(--r) * 0.3));
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy)))
+      translate(-50%, -50%) scale(0.9) rotate(var(--r));
+  }
+}

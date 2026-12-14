@@ -5,8 +5,8 @@ export default function NotFound() {
   return (
     <div className="page-head">
       <p className="mono">404</p>
-      <h1>Nothing here</h1>
-      <p className="lede">That page doesn’t exist — or hasn’t been built yet.</p>
+      <h1>nothing here</h1>
+      <p className="lede">that page doesn’t exist — or hasn’t been built yet.</p>
       <Link className="back-link" to="/">
         ← back home
       </Link>

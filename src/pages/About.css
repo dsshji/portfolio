@@ -1,7 +1,13 @@
-/* /about — long-form prose. Replaces the former inline styles so the
-   type/spacing lives in the design system, not in the component. */
+/* /about — prose on the left, photo on the right. */
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 320px);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+
 .about-prose {
-  max-width: 64ch;
+  max-width: 60ch;
   font-size: 16px;
 }
 .about-prose p {
@@ -11,4 +17,24 @@
 /* lead paragraph reads brighter (--bone) to anchor the page */
 .about-prose p:first-child {
   color: var(--bone);
+}
+
+.about-photo {
+  margin: 0;
+}
+.about-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+
+/* stack on narrow screens: photo under the text, not full-bleed */
+@media (max-width: 760px) {
+  .about-layout {
+    grid-template-columns: 1fr;
+  }
+  .about-photo {
+    max-width: 260px;
+  }
 }

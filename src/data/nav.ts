@@ -14,7 +14,7 @@ export const NAV: NavItem[] = [
   { label: 'contact', to: '/contact' },
 ];
 
-export const WORDMARK = 'Daria Lobanova';
+export const WORDMARK = 'daria lobanova';
 
 /** All outside links — used by the Contact page, the menu, and the footer.
     Change a link here and it updates everywhere. */

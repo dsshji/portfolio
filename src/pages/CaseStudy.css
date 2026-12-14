@@ -60,7 +60,6 @@
   font-size: 11px;
   letter-spacing: 0.08em;
   color: var(--dim);
-  text-transform: uppercase;
 }
 
 /* body sections: Why / How / What broke */
@@ -76,7 +75,6 @@
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   /* each kicker takes its own accent color (--c set per section) */
   color: var(--c, var(--dim));
 }

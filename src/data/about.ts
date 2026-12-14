@@ -1,7 +1,7 @@
 /* ABOUT — the long version (/about). Text is Dasha's own, as written. */
 
 /** One-line role + locations, echoing the hero caption. */
-export const ROLE = 'Creative technologist';
+export const ROLE = 'creative technologist';
 export const LOCATIONS = 'nyuad ’29 · abu dhabi · moscow · paris ’27';
 
 /** Short bio strip (used wherever a one-liner is needed). */
