@@ -7,17 +7,18 @@ import { useKaomoji } from '@/components/Kaomoji';
 /* /contact — big colorful links. Each takes its own accent color from the
    shared palette (same family as the home orbit). Links live in
    data/nav.ts (SOCIAL). Hover / focus a link and little kaomoji float up
-   off the end of its name (data/reactions.ts CONTACT_REACTIONS). */
+   off its ↗ arrow (data/reactions.ts CONTACT_REACTIONS). */
 export default function Contact() {
   const kao = useKaomoji();
 
   const react = (e: React.SyntheticEvent<HTMLAnchorElement>, label: string, color: string) => {
-    const name = e.currentTarget.querySelector('.contact-label');
-    if (!name) return;
-    const b = name.getBoundingClientRect();
+    const arrow = e.currentTarget.querySelector('.contact-arrow');
+    if (!arrow) return;
+    const b = arrow.getBoundingClientRect();
+    // up and inward, away from the page edge the arrow sits against
     kao.start(
-      { x: b.right + 16, y: b.top + b.height * 0.35 },
-      { x: 0.55, y: -0.85 },
+      { x: b.left + b.width / 2, y: b.top + b.height / 2 },
+      { x: -0.5, y: -0.86 },
       CONTACT_REACTIONS[label] ?? DEFAULT_REACTION,
       color,
     );
