@@ -1,5 +1,5 @@
 /* CV — rendered as a real HTML page (/cv), with a "Download PDF" button.
-   Transferred from resume.pdf (the PDF itself lives at /public/dasha-cv.pdf).
+   Transferred from the PDF CV (it lives at /public/CV.pdf).
    Phone number intentionally left off the public page. */
 
 export interface CVEntry {
@@ -15,7 +15,7 @@ export interface CVSection {
   entries: CVEntry[];
 }
 
-export const CV_PDF_PATH = '/dasha-cv.pdf';
+export const CV_PDF_PATH = '/CV.pdf';
 
 export const CV_SECTIONS: CVSection[] = [
   {
@@ -38,10 +38,18 @@ export const CV_SECTIONS: CVSection[] = [
     entries: [
       {
         when: '2026',
+        what: 'Both Sides: Flip-Dot Music Display',
+        where: 'Python, Raspberry Pi, RS-485, MIDI, p5.js',
+        detail:
+          'Built a 43 × 43 cm flip-dot display (28 × 28 discs) that draws a MIDI playlist as it plays, so each disc’s click is both image and sound; final work for NYUAD’s Arts Proxy program. Designed the music-to-drawing mapping (pitch → row, velocity → stroke length, Bresenham lines between notes); prototyped in p5.js, ported to Python and RS-485 serial frames, and deployed on a Raspberry Pi as a self-restarting systemd service.',
+        link: { label: 'github.com/dsshji/dot-flip', href: 'https://github.com/dsshji/dot-flip' },
+      },
+      {
+        when: '2026',
         what: 'The Party',
         where: 'React, React Three Fiber, Node/Express, Spotify OAuth, Groq LLM',
         detail:
-          'Full-stack web app that turns a user’s Spotify listening into an interactive 3D scene where top artists appear as characters and exchange AI-generated dialogue; combined real-time 3D, live Spotify API data, auth, and an LLM, re-architecting the data model around deprecated endpoints.',
+          'Full-stack web app that turns a user’s Spotify listening into an interactive 3D scene where top artists appear as characters and exchange AI-generated dialogue; re-architected the data model around deprecated API endpoints.',
         link: { label: 'github.com/dsshji/the-party', href: 'https://github.com/dsshji/the-party' },
       },
       {
@@ -65,7 +73,7 @@ export const CV_SECTIONS: CVSection[] = [
         what: 'Photo Archive',
         where: 'JavaScript, D3.js, IndexedDB',
         detail:
-          'Implemented a tree data structure from scratch to organize photos by memory rather than date; persisted data in localStorage / IndexedDB and rendered an interactive D3.js graph (zoom, pan, click-to-focus).',
+          'Implemented a tree data structure from scratch to organize photos by memory rather than date; persisted data in IndexedDB and rendered an interactive D3.js graph (zoom, pan, click-to-focus).',
         link: { label: 'github.com/dsshji/photo-archive', href: 'https://github.com/dsshji/photo-archive' },
       },
     ],
@@ -74,11 +82,11 @@ export const CV_SECTIONS: CVSection[] = [
     heading: 'experience',
     entries: [
       {
-        when: 'Sep 2026 — present',
+        when: 'Sep 2026 — Dec 2026',
         what: 'Design Lab Assistant',
         where: 'Visual Design Lab, NYU Abu Dhabi (Prof. Goffredo Puccetti)',
         detail:
-          'Led the lab website’s migration from Webflow to Framer, exporting and reorganizing the full CMS (articles, text, and media). Rebuilt and formatted pages in Framer (headers, scrolling logo, overall layout); contributing written articles and event support.',
+          'Migrated the lab’s design archive (nyuad.design) from Webflow to Framer; exported the full CMS and built an Apps Script pipeline archiving all media to Drive. Rebuilt the site by hand in Framer (responsive layouts, grid, reusable animated header, Updates and People pages) and designed its tag-and-filter system; wrote articles and event posts.',
       },
       {
         when: 'Jun — Aug 2025',
@@ -118,10 +126,10 @@ export const CV_SECTIONS: CVSection[] = [
     heading: 'skills',
     entries: [
       { when: 'languages', what: 'JavaScript · Python · C++ · HTML · CSS · SQL', where: '' },
-      { when: 'frameworks', what: 'React · React Three Fiber · Three.js · Node.js · Express.js · p5.js · ml5.js · D3.js', where: '' },
+      { when: 'frameworks', what: 'React · React Three Fiber · Three.js · Node.js · Express.js · p5.js · ml5.js · D3.js · pyserial', where: '' },
       {
         when: 'concepts',
-        what: 'Full-stack development · REST APIs · OAuth · 3D / WebGL · creative coding · generative art · physical computing (Arduino) · computer vision · UI / web design · LLM API integration',
+        what: 'Full-stack development · REST APIs · OAuth · 3D / WebGL · creative coding · generative art · physical computing (Arduino, Raspberry Pi, RS-485 serial) · computer vision · UI / web design · LLM API integration',
         where: '',
       },
       {

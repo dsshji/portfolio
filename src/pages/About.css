@@ -26,6 +26,11 @@
   display: block;
   width: 100%;
   height: auto;
+  /* trim the top 20% (sky / trees): the photo is 893×1280, shown 893×1024,
+     anchored to the bottom so only the top is cut */
+  aspect-ratio: 893 / 1024;
+  object-fit: cover;
+  object-position: center bottom;
   border: 1px solid var(--line);
 }
 

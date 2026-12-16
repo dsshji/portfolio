@@ -1,25 +1,15 @@
 import './Footer.css';
-import { SOCIAL } from '@/data/nav';
-import { accentAt } from '@/data/palette';
+import { Link } from 'react-router-dom';
 
-/* Footer landmark. Social links are external, so plain <a> with
-   rel="noreferrer" (not react-router Links). */
+/* Footer landmark: one consistent way to reach out from every inner page —
+   a single button to /contact (the contact page holds all the links; the
+   menu repeats them). Not shown on home or on /contact itself (Layout). */
 export default function Footer() {
   return (
     <footer className="site-footer">
-      <span className="mono social">
-        {SOCIAL.map((s, i) => (
-          <a
-            key={s.label}
-            href={s.to}
-            target="_blank"
-            rel="noreferrer"
-            style={{ ['--c' as string]: accentAt(i) }}
-          >
-            {s.label}
-          </a>
-        ))}
-      </span>
+      <Link className="contact-btn mono" to="/contact">
+        get in touch →
+      </Link>
     </footer>
   );
 }

@@ -21,7 +21,7 @@ export const PROJECTS: Project[] = [
     blurb:
       'A flip-dot display that plays music with its mechanical clicks: Persona OSTs drawn and played from MIDI on train-station hardware',
     selected: true,
-    thumb: '/work/dotflip.gif', // hover preview rectangle (27 MB — consider compressing)
+    thumb: '/work/dotflip.mp4', // hover preview rectangle
     previewSwatch: 'sw-2',
     links: { live: 'https://editor.p5js.org/dsshji/full/OJB_bCk_a', code: 'https://github.com/dsshji/dot-flip' }, // live = the p5 preview of the piece
     caseStudy: {
@@ -86,7 +86,7 @@ export const PROJECTS: Project[] = [
     blurb:
       'Arduino + p5.js generative audio-visual instrument. Steer an autonomous particle world and synth drone with physical knobs and buttons',
     selected: true,
-    thumb: '/work/steeros.gif', // hover preview rectangle
+    thumb: '/work/steeros-thumb.mp4', // hover preview rectangle
     previewSwatch: 'sw-3',
     links: { live: null, code: 'https://github.com/dsshji/steer_os34_v1.2' },
     caseStudy: {
@@ -118,7 +118,7 @@ export const PROJECTS: Project[] = [
     blurb:
       'Camera-controlled browser game built with p5.js and ml5.js HandPose: mirror a pixel-art girl\'s clapping patterns or face the consequences',
     selected: true,
-    thumb: '/work/ladushki.gif', // hover preview rectangle (13 MB — consider compressing)
+    thumb: '/work/ladushki-thumb.mp4', // hover preview rectangle
     previewSwatch: 'sw-4',
     links: { live: 'https://editor.p5js.org/dsshji/full/_nVDok-Ie', code: 'https://github.com/dsshji/ladushki' },
     caseStudy: {

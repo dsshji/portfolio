@@ -5,7 +5,7 @@ import { asset } from '@/lib/asset';
 
 /* /cv — the CV rendered as an actual HTML page (not just a PDF link),
    with a working "Download PDF" button (brief §4). The button points at
-   a static file in /public; drop dasha-cv.pdf there. */
+   a static file in /public; drop CV.pdf there. */
 export default function CV() {
   return (
     <div className="page" style={{ ['--page' as string]: '#b06bff' }}>
