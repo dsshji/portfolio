@@ -188,6 +188,13 @@ section:first-of-type {
   color: var(--dim);
   font-size: 16px;
 }
+/* small mono aside under a lede (e.g. the desktop-only note on /sketches) */
+.page-head .page-note {
+  margin-top: 12px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--page, var(--dim));
+}
 
 /* Short intro paragraph sitting under a section label (e.g. the Home
    "About" strip). Kept in CSS rather than inline styles so the spacing

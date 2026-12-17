@@ -12,6 +12,8 @@ export default function Sketches() {
         <p className="lede">
           a few days for each experiment. made for fun, easy on purpose.
         </p>
+        {/* the live p5 sketches only run on a desktop / laptop browser */}
+        <p className="page-note mono">open on desktop / laptop · sketches don’t run on mobile</p>
       </header>
 
       <section aria-label="All sketches">
