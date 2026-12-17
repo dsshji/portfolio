@@ -4,8 +4,10 @@ import { fileURLToPath, URL } from 'node:url';
 
 // https://vitejs.dev/config/
 export default defineConfig(({ command }) => ({
-  // GitHub Pages serves the site at /portfolio/; dev stays at /
-  base: command === 'build' ? '/portfolio/' : '/',
+  // served from the root of the custom domain (dsshji.me) — github.io/portfolio/
+  // redirects there. If the custom domain is ever removed, set this back to
+  // '/portfolio/' for builds.
+  base: '/',
   plugins: [react()],
   resolve: {
     // `@` → /src, mirrors the tsconfig path alias
