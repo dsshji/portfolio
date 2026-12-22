@@ -19,7 +19,7 @@
 - [ ] Optional: add outcomes / context to projects (exhibited where, who played it, which course)
 
 ## Media
-- [ ] Record the Ladushki playthrough → `public/work/ladushki.mp4`, then set its `heroMedia` (it currently shows an empty "hero image / video" box)
+- [x] Ladushki playthrough: YouTube embed as its `heroMedia`
 - [ ] Optional: your own Both Sides video → `public/work/bothsides.mp4` (it uses the YouTube cut for now)
 - [x] Big gifs converted to mp4 with ffmpeg (`npm` dev dependency `ffmpeg-static`), and the site now uses the mp4s — 90.6 MB → 8.2 MB:
   | mp4 | was (gif) | now |

@@ -21,6 +21,7 @@ export default function Contact() {
       { x: -0.5, y: -0.86 },
       CONTACT_REACTIONS[label] ?? DEFAULT_REACTION,
       color,
+      { gap: 4 },
     );
   };
 

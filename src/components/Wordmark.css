@@ -15,24 +15,28 @@
   padding: 10px 2px;
   min-height: 44px;
 }
+.wordmark-inner {
+  position: relative;
+  display: inline-block;
+}
 .wordmark-text {
   position: relative;
   display: inline-block;
 }
 
 /* two colored ghost copies of the name, used only while glitching */
-.wordmark-text::before,
-.wordmark-text::after {
-  content: attr(data-text);
+.wordmark-ghost {
   position: absolute;
   inset: 0;
   opacity: 0;
   pointer-events: none;
+  white-space: nowrap;
+  mix-blend-mode: screen;
 }
-.wordmark-text::before {
-  color: var(--g1, #ff2d95); /* accent, picked per glitch in Wordmark.tsx */
+.wordmark-ghost--a {
+  color: var(--g1, #ff2d95); /* accents, picked per glitch in Wordmark.tsx */
 }
-.wordmark-text::after {
+.wordmark-ghost--b {
   color: var(--g2, #4aa5ff);
 }
 
@@ -40,10 +44,10 @@
 .wordmark--in .wordmark-text {
   animation: wm-appear 0.9s steps(1) both;
 }
-.wordmark--in .wordmark-text::before {
+.wordmark--in .wordmark-ghost--a {
   animation: wm-ghost-a 0.9s steps(1) both;
 }
-.wordmark--in .wordmark-text::after {
+.wordmark--in .wordmark-ghost--b {
   animation: wm-ghost-b 0.9s steps(1) both;
 }
 @keyframes wm-appear {
@@ -94,17 +98,17 @@
     opacity: 0;
   }
   12% {
-    opacity: 0.9;
+    opacity: 1;
     transform: translate(-6px, 1px);
     clip-path: inset(10% 0 55% 0);
   }
   34% {
-    opacity: 0.9;
+    opacity: 1;
     transform: translate(5px, -1px);
     clip-path: inset(50% 0 10% 0);
   }
   58% {
-    opacity: 0.8;
+    opacity: 0.95;
     transform: translate(-4px, 0);
     clip-path: inset(0 0 70% 0);
   }
@@ -118,17 +122,17 @@
     opacity: 0;
   }
   18% {
-    opacity: 0.9;
+    opacity: 1;
     transform: translate(6px, -1px);
     clip-path: inset(55% 0 5% 0);
   }
   40% {
-    opacity: 0.9;
+    opacity: 1;
     transform: translate(-5px, 1px);
     clip-path: inset(15% 0 50% 0);
   }
   66% {
-    opacity: 0.8;
+    opacity: 0.95;
     transform: translate(4px, 0);
     clip-path: inset(70% 0 0 0);
   }
@@ -139,13 +143,13 @@
 
 /* ── occasional glitch burst (class toggled from JS) ── */
 .wordmark.is-glitching .wordmark-text {
-  animation: wm-burst 0.38s steps(1);
+  animation: wm-burst 0.52s steps(1);
 }
-.wordmark.is-glitching .wordmark-text::before {
-  animation: wm-ghost-a 0.38s steps(1);
+.wordmark.is-glitching .wordmark-ghost--a {
+  animation: wm-ghost-a 0.52s steps(1);
 }
-.wordmark.is-glitching .wordmark-text::after {
-  animation: wm-ghost-b 0.38s steps(1);
+.wordmark.is-glitching .wordmark-ghost--b {
+  animation: wm-ghost-b 0.52s steps(1);
 }
 @keyframes wm-burst {
   0% {
@@ -155,14 +159,17 @@
   20% {
     transform: translateX(-3px);
     clip-path: inset(0 0 55% 0);
+    color: var(--g3, var(--bone));
   }
   40% {
     transform: translateX(3px);
     clip-path: inset(45% 0 0 0);
+    color: var(--bone);
   }
   60% {
     transform: translateX(-2px);
     clip-path: inset(0 0 30% 0);
+    color: var(--g1, var(--bone));
   }
   80% {
     transform: translateX(1px);

@@ -27,6 +27,7 @@ type Kao = {
   dy: number;
   r: number;
   size: number;
+  dur: number; // seconds
 };
 
 
@@ -47,7 +48,11 @@ export function useKaomoji() {
     const born: Kao[] = [];
     for (let i = 0; i < n; i++) {
       const a = base + (Math.random() - 0.5) * 1.75;
-      const travel = (46 + Math.random() * 46) * o.reach;
+      // ~40% are short-lived: drift a little and fade early; the rest go the distance
+      const short = Math.random() < 0.4;
+      const life = short ? 0.35 + Math.random() * 0.25 : 0.8 + Math.random() * 0.4;
+      const travel = (46 + Math.random() * 46) * o.reach * life;
+      const dur = short ? 0.8 + Math.random() * 0.25 : 1.3 + Math.random() * 0.4;
       const text = set[Math.floor(Math.random() * set.length)];
       const size = (16 + Math.random() * 7) * o.scale;
       let ux = Math.cos(a);
@@ -70,6 +75,7 @@ export function useKaomoji() {
         dy: uy * travel - 14,
         r: (Math.random() - 0.5) * 24,
         size,
+        dur,
       });
     }
     setKaos((k) => [...k.slice(-10), ...born]);
@@ -108,6 +114,7 @@ export function useKaomoji() {
               ['--dx' as string]: `${k.dx}px`,
               ['--dy' as string]: `${k.dy}px`,
               ['--r' as string]: `${k.r}deg`,
+              ['--dur' as string]: `${k.dur}s`,
             } as React.CSSProperties
           }
           onAnimationEnd={() => setKaos((all) => all.filter((x) => x.key !== k.key))}

@@ -132,7 +132,7 @@ export default function CaseStudy() {
       {cs ? (
         <>
           <div className="section" style={{ ['--c' as string]: '#4aa5ff' }}>
-            <h2>why</h2>
+            <h2>about</h2>
             <div className="prose">
               {cs.why.map((p, i) => (
                 <p key={i}>{p}</p>

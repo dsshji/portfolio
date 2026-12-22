@@ -13,7 +13,7 @@
   font-weight: 700;
   white-space: nowrap;
   text-shadow: 0 0 12px currentColor;
-  animation: kao-pop 1.5s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+  animation: kao-pop var(--dur, 1.5s) cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
 }
 @keyframes kao-pop {
   0% {

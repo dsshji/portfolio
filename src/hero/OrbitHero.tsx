@@ -142,10 +142,10 @@ export default function OrbitHero() {
     });
 
     // marks float up and outward, above the title
-    // small marks, launched well clear of the dot and flung farther out
+    // small marks, born right at the dot's edge; some fade early, some fly far
     kao.start({ x, y }, { x: (ox / len) * 0.5, y: -0.9 }, REACTIONS[o.id] ?? DEFAULT_REACTION, o.color, {
       scale: 0.6,
-      gap: d.width / 2 + 30,
+      gap: d.width / 2 + 6,
       reach: 1.35,
     });
   };
